@@ -1,0 +1,3 @@
+corrupted_header_without_expected_columns
+"unclosed_quote,123,456
+not,a,valid,olist,schema,at,all,extra,cols

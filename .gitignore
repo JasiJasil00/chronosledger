@@ -43,4 +43,19 @@ _delta_log/
 .idea/
 .DS_Store
 Thumbs.db
+EOFcat << 'EOF' >> .gitignore
+
+# Python & Local Env
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Datasets & Generated Batches (never commit)
+data/
+*.csv
+!tests/malformed.csv
+
+# Azure Functions local secrets
+orchestration/local.settings.json
 EOF
