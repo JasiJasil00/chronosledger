@@ -1,0 +1,29 @@
+{
+  "name": "chronosledger-bronze-manifest-sub",
+  "properties": {
+    "topic": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RG_NAME>/providers/Microsoft.Storage/storageAccounts/<STORAGE_ACCOUNT_NAME>",
+    "filter": {
+      "includedEventTypes": [
+        "Microsoft.Storage.BlobCreated"
+      ],
+      "subjectBeginsWith": "/blobServices/default/containers/bronze/blobs/",
+      "subjectEndsWith": "/manifest.json",
+      "isSubjectCaseSensitive": false,
+      "advancedFilters": [
+        {
+          "operatorType": "StringIn",
+          "key": "data.api",
+          "values": [
+            "FlushWithClose",
+            "PutBlob"
+          ]
+        }
+      ]
+    },
+    "eventDeliverySchema": "EventGridSchema",
+    "retryPolicy": {
+      "maxDeliveryAttempts": 10,
+      "eventTimeToLiveInMinutes": 1440
+    }
+  }
+}
