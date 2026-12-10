@@ -1,0 +1,46 @@
+cat >> .gitignore <<'EOF'
+
+# ChronosLedger secrets
+.env
+.env.*
+!.env.example
+local.settings.json
+*.pem
+*.key
+*.pfx
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+crash.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Cloud credentials
+.azure/
+.databrickscfg
+
+# Dataset
+data/raw/*
+data/generated/*
+!data/raw/.gitkeep
+!data/generated/.gitkeep
+*.parquet
+_delta_log/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+EOF
