@@ -1,5 +1,3 @@
-cat >> .gitignore <<'EOF'
-
 # ChronosLedger secrets
 .env
 .env.*
@@ -9,15 +7,17 @@ local.settings.json
 *.key
 *.pfx
 
-# Terraform
+# Terraform (keep .terraform.lock.hcl committed - it pins provider checksums)
 .terraform/
 *.tfstate
 *.tfstate.*
 *.tfplan
+tfplan
 *.tfvars
 *.tfvars.json
 !*.tfvars.example
 crash.log
+feasibility_report_*.txt
 
 # Python
 __pycache__/
@@ -25,16 +25,20 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+.python_packages/
 
 # Cloud credentials
 .azure/
 .databrickscfg
 
-# Dataset
+# Datasets & generated batches (never commit)
 data/raw/*
 data/generated/*
 !data/raw/.gitkeep
 !data/generated/.gitkeep
+*.csv
+!tests/malformed.csv
+!tests/fixtures/*.csv
 *.parquet
 _delta_log/
 
@@ -43,19 +47,3 @@ _delta_log/
 .idea/
 .DS_Store
 Thumbs.db
-EOFcat << 'EOF' >> .gitignore
-
-# Python & Local Env
-.venv/
-__pycache__/
-*.pyc
-.env
-
-# Datasets & Generated Batches (never commit)
-data/
-*.csv
-!tests/malformed.csv
-
-# Azure Functions local secrets
-orchestration/local.settings.json
-EOF
