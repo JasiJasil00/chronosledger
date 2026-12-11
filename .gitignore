@@ -47,3 +47,5 @@ _delta_log/
 .idea/
 .DS_Store
 Thumbs.db
+# Function deployment package
+build/

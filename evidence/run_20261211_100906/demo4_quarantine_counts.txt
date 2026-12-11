@@ -1,0 +1,11 @@
+tbl | error_reason | n
+order_items | order_item_id: required value is missing | 189
+order_items | freight_value: value must be >= 0 | 187
+order_items | price: value must be >= 0 | 187
+orders | order_purchase_timestamp: invalid timestamp value | 249
+orders | order_id: required value is missing | 248
+payments | payment_value: value must be > 0 | 703
+payments | payment_sequential: required value is missing | 694
+payments | order_id: required value is missing | 692
+
+-- 8 row(s), 98.9 ms, bytes read from storage: 193,867 in 4 file(s)

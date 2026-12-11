@@ -1,0 +1,8 @@
+order_id | reconciliation_status | expected_total | paid_total | last_updated_batch_id
+00018f77f2f0320c557190d7a144bdd3 | UNPAID_PENDING | 259.83 | 0.0 | batch_001
+0011d82c4b53e22e84023405fb467e57 | UNPAID_PENDING | 315.33 | 0.0 | batch_001
+00143d0f86d6fbd9f9b38ab440ac16f5 | UNPAID_PENDING | 109.29 | 0.0 | batch_001
+0029f17cf0e7640c5cb6825af681303f | UNPAID_PENDING | 113.44 | 0.0 | batch_001
+002b4e6fa42cd4a22cc86abc18fe9c05 | UNPAID_PENDING | 119.57 | 0.0 | batch_001
+
+-- 5 row(s), 791.6 ms, bytes read from storage: 6,042,030 in 25 file(s)

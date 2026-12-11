@@ -1,0 +1,7 @@
+reconciliation_status | orders | paid
+AMOUNT_MISMATCH | 1075 | 215784.01
+MATCHED | 98362 | 15793088.11
+ORPHAN_PAYMENT | 1039 | 103889.61
+UNPAID_PENDING | 4 | 0.0
+
+-- 4 row(s), 730.7 ms, bytes read from storage: 2,062,221 in 26 file(s)

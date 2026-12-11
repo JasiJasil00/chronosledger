@@ -1,0 +1,8 @@
+order_id | reconciliation_status | expected_total | paid_total | last_updated_batch_id
+00018f77f2f0320c557190d7a144bdd3 | MATCHED | 259.83 | 259.83 | batch_002
+0011d82c4b53e22e84023405fb467e57 | MATCHED | 315.33 | 315.33 | batch_002
+00143d0f86d6fbd9f9b38ab440ac16f5 | MATCHED | 109.29 | 109.29 | batch_002
+0029f17cf0e7640c5cb6825af681303f | MATCHED | 113.44 | 113.44 | batch_002
+002b4e6fa42cd4a22cc86abc18fe9c05 | MATCHED | 119.57 | 119.57 | batch_002
+
+-- 5 row(s), 822.7 ms, bytes read from storage: 5,923,565 in 26 file(s)

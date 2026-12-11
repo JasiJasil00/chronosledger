@@ -1,0 +1,17 @@
+WARNING: Preview version of extension is disabled by default for extension installation, enabled for modules without stable versions. 
+WARNING: Please run 'az config set extension.dynamic_install_allow_preview=true or false' to config it specifically. 
+WARNING: The command requires the extension log-analytics. It will be installed first.
+WARNING: No stable version of 'log-analytics' to install. Preview versions allowed.
+WARNING: The installed extension 'log-analytics' is in preview.
+TableName      Bytes_read    Files    Minute                Requests
+-------------  ------------  -------  --------------------  ----------
+PrimaryResult  11350772      25       2026-12-11T04:26:00Z  46
+PrimaryResult  15343803      25       2026-12-11T04:30:00Z  46
+PrimaryResult  15343803      25       2026-12-11T04:31:00Z  46
+PrimaryResult  15128575      26       2026-12-11T04:33:00Z  47
+PrimaryResult  16027         1        2026-12-11T04:34:00Z  1
+PrimaryResult  53389150      25       2026-12-11T04:43:00Z  184
+PrimaryResult  38684706      26       2026-12-11T04:44:00Z  199
+PrimaryResult  21554990      26       2026-12-11T04:45:00Z  100
+PrimaryResult  40713237      26       2026-12-11T04:46:00Z  186
+PrimaryResult  291476        2        2026-12-11T04:47:00Z  3
