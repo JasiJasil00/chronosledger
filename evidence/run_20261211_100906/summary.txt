@@ -1,0 +1,8 @@
+Demo 1: terraform plan = No changes
+Demo 1: secret scan FOUND matches (see demo1_secret_scan.txt)
+Demo 2: after Batch 1, UNPAID_PENDING = 9948
+Demo 2: after Batch 2, UNPAID_PENDING = 4 (was 9948); tracked orders resolved: 5 of 5
+Demo 4: quarantined rows (payments + orders + items) = 3149
+Demo 4: dead-letter count 0 -> 1 after the malformed upload
+Demo 3: replay of Batch 2 (attempt_101536) -> row counts and totals IDENTICAL: 100480 | 16112761.73 | 15843553.24 | 104916
+Demo 5: all months read 1970943 bytes; 2018-1 read 97006 bytes -> 95.1% fewer

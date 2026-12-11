@@ -1,0 +1,1 @@
+StorageBlobLogs | where TimeGenerated > ago(30m) and AccountName == 'chronoslakeemadm' | where OperationName in ('GetBlob','ReadFile') and Uri has 'fact_order_reconciliation' | summarize requests=count(), bytes_read=sum(ResponseBodySize), files=dcount(tostring(split(Uri,'?')[0])) by minute=bin(TimeGenerated, 1m) | order by minute asc

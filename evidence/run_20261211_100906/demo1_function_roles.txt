@@ -1,0 +1,6 @@
+servicebus: sb-chronos-emadm/queues/bronze-events
+container: quarantine
+container: silver
+container: gold
+container: metadata
+container: bronze

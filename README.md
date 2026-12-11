@@ -559,3 +559,12 @@ Do not directly push unreviewed implementation changes to `main`.
 - [ ] Live demo prepared
 
 Only mark tasks complete after successful verification.
+## Demo runbook (Azure)
+
+| Script | What it does |
+|---|---|
+| `scripts/reset_lake.sh` | Empties bronze/silver/gold/quarantine/metadata and the Service Bus queue + DLQ. Infrastructure is untouched. |
+| `scripts/demo.sh` | Reset, then Demos 1–5 on Azure with pauses; results in `evidence/run_<timestamp>/`, numbers in `summary.txt`. |
+| `scripts/purge_queue.py` | Used by the reset; drains the queue and DLQ with your `az login` identity. |
+
+Added packages (laptop side, `producer/requirements.txt`): `azure-servicebus==7.13.0`, `websocket-client==1.8.0` (Service Bus over port 443).

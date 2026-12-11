@@ -1,0 +1,53 @@
+{
+  "batch_id": "batch_002",
+  "attempt": "original_20261211T044326",
+  "base_dir": "bronze/batch_002",
+  "started_at": "2026-12-11T04:43:28.919799Z",
+  "tables": {
+    "orders": {
+      "rows_read": 1491,
+      "valid_rows": 994,
+      "invalid_rows": 497,
+      "duplicate_rows": 0,
+      "key_conflicts_resolved": 0,
+      "inserted": 0,
+      "updated": 994,
+      "seconds": 4.43
+    },
+    "order_items": {
+      "rows_read": 1689,
+      "valid_rows": 1126,
+      "invalid_rows": 563,
+      "duplicate_rows": 0,
+      "key_conflicts_resolved": 0,
+      "inserted": 0,
+      "updated": 1126,
+      "seconds": 4.44
+    },
+    "payments": {
+      "rows_read": 18727,
+      "valid_rows": 16644,
+      "invalid_rows": 2083,
+      "duplicate_rows": 0,
+      "key_conflicts_resolved": 0,
+      "inserted": 11452,
+      "updated": 5192,
+      "seconds": 4.6
+    }
+  },
+  "gold": {
+    "affected_orders": 17950,
+    "fact_rows_total": 100480,
+    "partitions_replaced": 24,
+    "kpi_months_replaced": 23,
+    "status_counts": {
+      "MATCHED": 98362,
+      "AMOUNT_MISMATCH": 1075,
+      "ORPHAN_PAYMENT": 1039,
+      "UNPAID_PENDING": 4
+    },
+    "seconds": 9.26
+  },
+  "duration_seconds": 27.45,
+  "status": "SUCCEEDED"
+}

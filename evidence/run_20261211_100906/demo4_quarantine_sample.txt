@@ -1,0 +1,8 @@
+order_id | payment_sequential | payment_value | error_reason | batch_id
+6ccb433e00daae1283ccc956189c82ae | 4 | 0.0 | payment_value: value must be > 0 | batch_001
+4637ca194b6387e2d538dc89b124b0ee | 1 | 0.0 | payment_value: value must be > 0 | batch_001
+00b1cb0320190ca0daa2c88b35206009 | 1 | 0.0 | payment_value: value must be > 0 | batch_001
+45ed6e85398a87c253db47c2d9f48216 | 3 | 0.0 | payment_value: value must be > 0 | batch_001
+c8c528189310eaa44a745b8d9d26908b | 1 | 0.0 | payment_value: value must be > 0 | batch_001
+
+-- 5 row(s), 60.7 ms, bytes read from storage: 131,370 in 2 file(s)

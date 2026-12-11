@@ -1,0 +1,4 @@
+purchase_year | purchase_month | orphan_payments | paid
+0 | 0 | 1039 | 103889.61
+
+-- 1 row(s), 647.5 ms, bytes read from storage: 1,470,751 in 26 file(s)

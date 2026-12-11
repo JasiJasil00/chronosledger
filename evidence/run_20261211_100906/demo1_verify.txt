@@ -1,0 +1,56 @@
+
+== 1. Resources in chronosledger-rg
+  Name
+  ------------------------------------
+  chronoslakeemadm
+  id-chronos-emadm-func
+  chronosfuncemadm
+  asp-chronos-emadm
+  sb-chronos-emadm
+  log-chronos-emadm
+  alert-chronos-emadm-dlq
+  appi-chronos-emadm
+  egst-chronos-emadm-lake
+  func-chronos-emadm
+  Application Insights Smart Detection
+
+== 2. Storage (ADLS Gen2, containers, lifecycle)
+  [OK]   chronoslakeemadm has hierarchical namespace (ADLS Gen2)
+  [OK]   container bronze
+  [OK]   container silver
+  [OK]   container gold
+  [OK]   container quarantine
+  [OK]   container metadata
+  [OK]   lifecycle rule: prefix/days = bronze/	30.0
+
+== 3. Messaging (Service Bus queue + DLQ, Event Grid subscription)
+  MaxDelivery    Lock    Active    DeadLetter
+  -------------  ------  --------  ------------
+  3              PT5M    0         0
+  [OK]   queue bronze-events exists
+  [OK]   Service Bus SAS keys disabled (Entra ID only)
+  Name                 State      SubjectBeginsWith
+  -------------------  ---------  ----------------------------------------------
+  bronze-blob-created  Succeeded  /blobServices/default/containers/bronze/blobs/
+
+== 4. Function App and identity
+  Name                Identity
+  ------------------  ------------
+  func-chronos-emadm  UserAssigned
+  [OK]   function app func-chronos-emadm exists
+         Role assignments of the Function's managed identity:
+  Role                             Scope
+  -------------------------------  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Azure Service Bus Data Receiver  /subscriptions/4c3bb2c4-bd55-4d2c-981a-cb73e889e456/resourceGroups/chronosledger-rg/providers/Microsoft.ServiceBus/namespaces/sb-chronos-emadm/queues/bronze-events
+  Storage Blob Data Contributor    /subscriptions/4c3bb2c4-bd55-4d2c-981a-cb73e889e456/resourceGroups/chronosledger-rg/providers/Microsoft.Storage/storageAccounts/chronoslakeemadm/blobServices/default/containers/quarantine
+  Storage Blob Data Contributor    /subscriptions/4c3bb2c4-bd55-4d2c-981a-cb73e889e456/resourceGroups/chronosledger-rg/providers/Microsoft.Storage/storageAccounts/chronoslakeemadm/blobServices/default/containers/silver
+  Storage Blob Data Contributor    /subscriptions/4c3bb2c4-bd55-4d2c-981a-cb73e889e456/resourceGroups/chronosledger-rg/providers/Microsoft.Storage/storageAccounts/chronoslakeemadm/blobServices/default/containers/gold
+  Storage Blob Data Contributor    /subscriptions/4c3bb2c4-bd55-4d2c-981a-cb73e889e456/resourceGroups/chronosledger-rg/providers/Microsoft.Storage/storageAccounts/chronoslakeemadm/blobServices/default/containers/metadata
+  Storage Blob Data Reader         /subscriptions/4c3bb2c4-bd55-4d2c-981a-cb73e889e456/resourceGroups/chronosledger-rg/providers/Microsoft.Storage/storageAccounts/chronoslakeemadm/blobServices/default/containers/bronze
+
+== 6. Secret scan of the repository (Demo 1: zero hardcoded secrets)
+  [FAIL] possible secrets:
+    infrastructure/scripts/verify_deployment.sh:69:PATTERN='AccountKey=[A-Za-z0-9+/=]{20,}|SharedAccessKey=|dapi[0-9a-f]{32}|-----BEGIN [A-Z ]*PRIVATE KEY|InstrumentationKey=[0-9a-f-]{36}|client_secret\s*=\s*"[^"]+"'
+  [OK]   no state/tfvars/local.settings/.env files tracked by git
+
+1 CHECK(S) FAILED

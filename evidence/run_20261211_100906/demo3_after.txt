@@ -1,0 +1,4 @@
+gold_rows | gold_paid | gold_expected | silver_payments
+100480 | 16112761.73 | 15843553.24 | 104916
+
+-- 1 row(s), 2235.5 ms, bytes read from storage: 21,424,910 in 52 file(s)

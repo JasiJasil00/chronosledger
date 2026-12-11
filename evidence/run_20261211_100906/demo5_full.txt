@@ -1,0 +1,4 @@
+orders | paid
+100480 | 16112761.73
+
+-- 1 row(s), 644.1 ms, bytes read from storage: 1,970,943 in 26 file(s)
